@@ -29,6 +29,7 @@
 .god-q h3{font-size:20px;line-height:1.3;color:var(--brand);margin:0 0 14px}
 .god-btns{display:flex;flex-wrap:wrap;gap:10px}.god-btns .btn{white-space:normal;text-align:center}
 .god-step{margin-top:16px;font-size:17px;line-height:1.55}
+.god-steps p{margin:12px 0 0}.god-steps b{color:var(--brand)}
 .god-how{background:#fff;border-radius:20px;padding:20px 28px;margin:14px 0 0}
 .god-how summary{cursor:pointer;font-family:var(--serif);font-size:22px;font-weight:700;color:var(--brand)}
 .god-how p{font-size:15.5px;color:var(--muted);margin-top:10px}
@@ -38,7 +39,7 @@
 <section class="calc-hero">
 <p class="kicker">Планируете 2027 год?</p>
 <h1>Какой для вас будет <em>2027 год</em></h1>
-<p class="lead">Введите дату рождения, и за минуту мы сверим её цифры с цифрами 2027 года. Так видно, какой это год именно для вас: показательный, ответственный или свободный. Считаем по методу школы Аллы Александровой. Это расчёт по цифрам, решения он за вас не принимает.</p>
+<p class="lead">Введите дату рождения и за минуту узнаете, чем станет для вас 2027 год: годом итогов, годом перемен или свободным годом. И что сделать уже в январе.</p>
 <form class="calc-form calc-form-one" id="god-form" novalidate>
 <div class="calc-field"><label for="date-a">Дата рождения (ДД.ММ.ГГГГ)</label>
 <input id="date-a" name="a" type="text" inputmode="numeric" autocomplete="off" placeholder="дд.мм.гггг" maxlength="10" aria-describedby="date-a-err">
@@ -50,7 +51,7 @@
 <div class="god-nums" id="god-nums"></div>
 <p class="god-multi" id="god-multi" hidden></p>
 <article class="ssor-card god-card"><h2 id="god-title"></h2><h3>Что это значит</h3><div id="god-text"></div></article>
-<div class="god-q"><h3 id="god-q"></h3><div class="god-btns" id="god-btns"></div><p class="god-step" id="god-step" hidden></p></div>
+<div class="god-q"><h3>Что сделать в январе</h3><div class="god-steps" id="god-steps"></div></div>
 <details class="god-how"><summary>Как считаем</summary><p id="god-how"></p></details>
 <section class="lock-card god-more">
 <div class="lock-body">
