@@ -5,7 +5,7 @@
   var PM = window.PM;
 
   // Ведём на автовеб «Деньги и долги» (Наталья 10733, ок 10738).
-  var EFIR_URL = "https://alexandrova-numerology.com/money_op?utm_source=inst&utm_medium=organic&utm_campaign=god";
+  var EFIR_URL = "https://alexandrova-numerology.com/money_op?utm_source=instagram&utm_medium=calculator&utm_campaign=calc_god";
 
   var YEAR = "11.2.7.7";
   var SPHERES = ["Работа и деньги", "Отношения и семья", "Для себя"];
