@@ -79,3 +79,36 @@
     document.title = g.title + " · База знаний школы Аллы Александровой";
   }
 })();
+
+/* UTM pass-through: a visitor who came with an allowlisted utm_campaign keeps that campaign on the
+   registration buttons (GetCourse pages of the school). The IG bot's own campaigns (tormoz, ssora,
+   sily, god) are NOT forwarded: the buttons keep their calc_* labels and the sheet keeps counting them. */
+(function () {
+  "use strict";
+  var PASS = ["vorobev"];
+  var HOSTS = ["alexandrova-numerology.com", "aleksandrovanumerology.com"];
+  var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  var incoming;
+  try { incoming = new URLSearchParams(window.location.search); } catch (e) { return; }
+  var campaign = incoming.get("utm_campaign") || "";  // exact match: forwarded as is
+  if (PASS.indexOf(campaign) < 0) return;
+  function rewrite(a) {
+    var url;
+    try { url = new URL(a.href); } catch (e) { return; }
+    var host = url.hostname.replace(/^www\./, "");
+    if (HOSTS.indexOf(host) < 0) return;
+    KEYS.forEach(function (k) {
+      var v = incoming.get(k);
+      if (v) url.searchParams.set(k, v); else url.searchParams.delete(k);
+    });
+    a.href = url.toString();
+  }
+  // At click time: calculators set their button href from script after load.
+  function onPress(ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (a) rewrite(a);
+  }
+  document.addEventListener("click", onPress, true);
+  document.addEventListener("auxclick", onPress, true);
+  document.addEventListener("contextmenu", onPress, true);
+})();
