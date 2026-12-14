@@ -112,3 +112,29 @@
   document.addEventListener("auxclick", onPress, true);
   document.addEventListener("contextmenu", onPress, true);
 })();
+
+/* utm_content pass-through: the school's second IG account tags its calculator links with utm_content
+   (e.g. newschool). Forward only that key to the registration buttons; no utm_content in the page address
+   = the link stays as is (old account). Accepts [A-Za-z0-9_-]{1,40} only. */
+(function () {
+  "use strict";
+  var HOSTS = ["alexandrova-numerology.com", "aleksandrovanumerology.com"];
+  var content;
+  try { content = new URLSearchParams(window.location.search).get("utm_content") || ""; } catch (e) { return; }
+  if (!/^[A-Za-z0-9_-]{1,40}$/.test(content)) return;
+  function rewrite(a) {
+    var url;
+    try { url = new URL(a.href); } catch (e) { return; }
+    var host = url.hostname.replace(/^www\./, "");
+    if (HOSTS.indexOf(host) < 0) return;
+    url.searchParams.set("utm_content", content);  // URLSearchParams encodes the value
+    a.href = url.toString();
+  }
+  function onPress(ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (a) rewrite(a);
+  }
+  document.addEventListener("click", onPress, true);
+  document.addEventListener("auxclick", onPress, true);
+  document.addEventListener("contextmenu", onPress, true);
+})();
