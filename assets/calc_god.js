@@ -74,9 +74,13 @@
   var check = PM.dateField(document.getElementById("date-a"));
   var res = document.getElementById("god-result");
   var stepsBox = document.getElementById("god-steps");
-  var cta = document.getElementById("god-cta");
-  cta.href = EFIR_URL;
-  if (!EFIR_URL || EFIR_URL === "#") cta.style.display = "none"; // no efir link yet: hide the button
+  // Two efir buttons: under the result (god-cta-top) and at the bottom (god-cta), same link.
+  ["god-cta", "god-cta-top"].forEach(function (id) {
+    var cta = document.getElementById(id);
+    if (!cta) return;
+    cta.href = EFIR_URL;
+    if (!EFIR_URL || EFIR_URL === "#") cta.style.display = "none"; // no efir link yet: hide the button
+  });
   document.getElementById("god-how").textContent = HOW;
   document.getElementById("god-more-t").textContent = MORE_T;
   document.getElementById("god-more-p").textContent = MORE_P;
