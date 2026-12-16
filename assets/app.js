@@ -82,7 +82,9 @@
 
 /* UTM pass-through: a visitor who came with an allowlisted utm_campaign keeps that campaign on the
    registration buttons (GetCourse pages of the school). The IG bot's own campaigns (tormoz, ssora,
-   sily, god) are NOT forwarded: the buttons keep their calc_* labels and the sheet keeps counting them. */
+   sily, god) are NOT forwarded: the buttons keep their calc_* labels and the sheet keeps counting them.
+   Stories links (st_<topic>, utm_medium=stories, utm_content=school|newschool|nik) are forwarded whole,
+   so a registration from a story is counted on the «Сторис» tab, apart from Direct (Наталья 8606). */
 (function () {
   "use strict";
   var PASS = ["vorobev"];
@@ -91,7 +93,7 @@
   var incoming;
   try { incoming = new URLSearchParams(window.location.search); } catch (e) { return; }
   var campaign = incoming.get("utm_campaign") || "";  // exact match: forwarded as is
-  if (PASS.indexOf(campaign) < 0) return;
+  if (PASS.indexOf(campaign) < 0 && !/^st_[a-z0-9]{1,30}$/.test(campaign)) return;
   function rewrite(a) {
     var url;
     try { url = new URL(a.href); } catch (e) { return; }
