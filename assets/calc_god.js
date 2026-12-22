@@ -7,12 +7,15 @@
   // The full reading opens after the registration form (Наталья 12232). Texts: calc_god_free_part.md.
   var EFIR = { title: "Прогноз на 2027 год", when: "23 декабря в 19:00 МСК", start: "2026-12-23T19:00:00+03:00" };
   var EFIR_URL = "https://alexandrova-numerology.com/inst_web?utm_source=instagram&utm_medium=calculator&utm_campaign=calc_god";
-  // GetCourse widget: after a registration it must send the visitor back to this page with ?reg=ok.
+  // GetCourse widget of the registration page. After a registration it takes the whole tab to the school's
+  // page with the broadcast reminders; the form's own events are not visible from here (another site).
   var GC_HOST = "https://aleksandrovanumerology.com";
   var GC_WIDGET_ID = "1700069";
   var GATE_T = "Полный разбор вашего 2027 года";
   var GATE_P = "В нём подробно, что значит ваш год, и шаг на январь в трёх сферах: работа и деньги, отношения и семья, вы сами. Оставьте имя и контакт, и разбор откроется сразу. Вместе с ним вы записываетесь на эфир «" + EFIR.title + "» " + EFIR.when + ": там покажем, как посчитать все 12 месяцев и в какие из них начинать важное.";
-  var KEY_DATE = "god_date", KEY_OPEN = "god_open";
+  var KEY_DATE = "god_date", KEY_OPEN = "god_open", KEY_LEFT = "god_left";
+  var SENT_WITHIN = 15000;  // the redirect comes this soon after the last touch of the form, ms
+  var FILL_MIN = 3000;  // even with autofill three boxes and the button take longer, ms
 
   var FREE = {
     ЦЕЛИ: ["2027 ваш год", "Год покажет итоги", "Во втором числе вашей даты стоит 2, как и у 2027 года. Такой год показательный: он покажет итог того, что вы делали раньше."],
@@ -128,6 +131,29 @@
     if (h > 0 && h < 5000) { frame.style.height = h + "px"; spare.hidden = true; }
   });
 
+  /* Leaving the page. «sent»: the last touch was in the form and the page went away right after it, as it does on
+     a registration. «maybe»: the form was in use, but the last touch was long ago. It is a sign of a sent form,
+     not a check with GetCourse. */
+  var touched = 0, began = 0, seesTouches = false, gone = "";
+  window.setInterval(function () {
+    if (!frame || document.activeElement !== frame) return;
+    var active = navigator.userActivation && navigator.userActivation.isActive;
+    if (active) seesTouches = true;
+    // The first focus always comes with a touch: a browser that shows none cannot see touches inside the form,
+    // there the focus itself counts.
+    if (active || !seesTouches) { touched = Date.now(); began = began || touched; }
+  }, 400);
+  window.addEventListener("pagehide", function () {
+    // A tap on our own link or button takes the focus out of the form: that is leaving, not sending.
+    if (gate.hidden || !touched || document.activeElement !== frame) return;
+    gone = Date.now() - touched < SENT_WITHIN && touched - began > FILL_MIN ? "sent" : "maybe";
+    save(KEY_LEFT, gone);
+  });
+  // Back from the reminders page (the browser's Back): the page is shown again as it was.
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted && !gate.hidden && gone) { opened = true; save(KEY_OPEN, "1"); save(KEY_LEFT, ""); openFull(); full.scrollIntoView({ block: "start" }); }
+  });
+
   function openFull() {
     gate.hidden = true;
     document.getElementById("god-more-p").hidden = over();
@@ -178,8 +204,11 @@
   // A page left open through the start of the broadcast: the form gives way to the full reading.
   window.setInterval(function () { if (!gate.hidden && over()) openFull(); }, 30000);
 
-  // Back from the form (?reg=ok) or a repeat visit after it: the reading is open, the date is restored.
-  opened = new URLSearchParams(window.location.search).get("reg") === "ok" || load(KEY_OPEN) === "1";
+  // A repeat visit after the form was sent: the reading is open, the date is restored.
+  var nav = (window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
+  var left = nav.type === "reload" ? "" : load(KEY_LEFT);  // a reload is not a sent form
+  save(KEY_LEFT, "");  // counts for one return only
+  opened = load(KEY_OPEN) === "1" || left === "sent" || (left === "maybe" && nav.type === "back_forward");
   if (opened) {
     save(KEY_OPEN, "1");
     if (load(KEY_DATE)) {
