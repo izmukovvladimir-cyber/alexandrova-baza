@@ -106,6 +106,7 @@
     });
     a.href = url.toString();
   }
+  window.KB_UTM = rewrite;  // the embedded registration form takes the same labels
   // At click time: calculators set their button href from script after load.
   function onPress(ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
@@ -133,6 +134,8 @@
     url.searchParams.set("utm_content", content);  // URLSearchParams encodes the value
     a.href = url.toString();
   }
+  var before = window.KB_UTM;
+  window.KB_UTM = function (a) { if (before) before(a); rewrite(a); };
   function onPress(ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
     if (a) rewrite(a);
