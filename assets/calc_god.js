@@ -5,7 +5,7 @@
   var PM = window.PM;
 
   // The full reading opens after the registration form (Наталья 12232). Texts: calc_god_free_part.md.
-  var EFIR = { title: "Прогноз на 2027 год", when: "23 декабря в 19:00 МСК" };
+  var EFIR = { title: "Прогноз на 2027 год", when: "23 декабря в 19:00 МСК", start: "2026-12-23T19:00:00+03:00" };
   var EFIR_URL = "https://alexandrova-numerology.com/inst_web?utm_source=instagram&utm_medium=calculator&utm_campaign=calc_god";
   // GetCourse widget: after a registration it must send the visitor back to this page with ?reg=ok.
   var GC_HOST = "https://aleksandrovanumerology.com";
@@ -27,7 +27,7 @@
   var MULTI = "У вас совпало несколько чисел, ниже главное";
   var HOW = "Год считаем так же, как дату рождения. Первое число: сумма цифр 2027, это 11. Второе: 1+1 = 2. Третье: 11 минус удвоенная первая цифра года (2×2), получается 7. Четвёртое повторяет 7. Из вашей даты получаются свои четыре числа. Важны второе и четвёртое: второе показывает, к чему человек идёт, четвёртое показывает, на что он опирается. Мы смотрим, стоит ли у вас та же цифра, что у года, на том же месте или на другом.";
   var MORE_T = "Калькулятор показал, каким будет для вас 2027 год. А как прожить его так, чтобы сбылось задуманное в новогоднюю ночь, в любви, в работе и в деньгах, зависит от того, как вы используете свои сильные стороны.";
-  var MORE_P = "23 декабря в 19:00 на прямом эфире «Прогноз на 2027 год» разберём, какие возможности открывает наступающий год для отношений, дела и дохода и что из этого подходит именно вам по дате рождения. После регистрации пришлём видео с подробным разбором 2027 года.";
+  var MORE_P = "23 декабря в 19:00 на прямом эфире «Прогноз на 2027 год» разберём, какие возможности открывает наступающий год для отношений, дела и дохода и что из этого подходит именно вам по дате рождения. Вы уже записаны на эфир.";
 
   var CROSS_COMMON = "Простыми словами: 2027 год открывает вам дверь для перемен. Ничего не решено заранее. Если захотите сменить работу, начать своё дело или по-новому выстроить отношения, у вас будет для этого возможность. Получится, если действовать по плану и учитывать близких. Если думать только о своей выгоде, год может пройти впустую.";
   var CROSS_STEPS = [
@@ -96,6 +96,8 @@
   var spare = document.getElementById("god-spare");
   var frame = null;
   var opened = false;
+  // The broadcast has begun: no form, no invitation.
+  function over() { return Date.now() >= new Date(EFIR.start).getTime(); }
 
   // Storage can be closed in an in-app browser: the page still works, only the date is typed again.
   function save(key, value) { try { window.localStorage.setItem(key, value); } catch (e) { /* closed */ } }
@@ -127,9 +129,8 @@
   });
 
   function openFull() {
-    opened = true;
-    save(KEY_OPEN, "1");
     gate.hidden = true;
+    document.getElementById("god-more-p").hidden = over();
     full.hidden = false;
   }
 
@@ -170,9 +171,12 @@
     });
 
     res.hidden = false;
-    if (opened) openFull(); else { gate.hidden = false; full.hidden = true; showForm(); }
+    if (opened || over()) openFull(); else { gate.hidden = false; full.hidden = true; showForm(); }
     (opened && ev.reopen ? full : res).scrollIntoView({ behavior: "smooth", block: "start" });
   });
+
+  // A page left open through the start of the broadcast: the form gives way to the full reading.
+  window.setInterval(function () { if (!gate.hidden && over()) openFull(); }, 30000);
 
   // Back from the form (?reg=ok) or a repeat visit after it: the reading is open, the date is restored.
   opened = new URLSearchParams(window.location.search).get("reg") === "ok" || load(KEY_OPEN) === "1";
