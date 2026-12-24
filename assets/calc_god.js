@@ -5,7 +5,7 @@
   var PM = window.PM;
 
   // The full reading opens after the registration form (Наталья 12232). Texts: calc_god_free_part.md.
-  var EFIR = { title: "Прогноз на 2027 год", until: "2027-01-08T00:00:00+03:00" };  // the school moves the broadcast: no date in the texts
+  var EFIR = { title: "Прогноз на 2027 год", until: "2027-01-08T12:00:00+03:00" };  // the school moves the broadcast: no date in the texts
   var EFIR_URL = "https://alexandrova-numerology.com/inst_web?utm_source=instagram&utm_medium=calculator&utm_campaign=calc_god";
   // GetCourse widget of the registration page. After a registration it takes the whole tab to the school's
   // page with the broadcast reminders; the form's own events are not visible from here (another site).
