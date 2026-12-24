@@ -5,14 +5,14 @@
   var PM = window.PM;
 
   // The full reading opens after the registration form (Наталья 12232). Texts: calc_god_free_part.md.
-  var EFIR = { title: "Прогноз на 2027 год", when: "24 декабря в 12:00 МСК", start: "2026-12-24T12:00:00+03:00" };
+  var EFIR = { title: "Прогноз на 2027 год", until: "2027-01-08T00:00:00+03:00" };  // the school moves the broadcast: no date in the texts
   var EFIR_URL = "https://alexandrova-numerology.com/inst_web?utm_source=instagram&utm_medium=calculator&utm_campaign=calc_god";
   // GetCourse widget of the registration page. After a registration it takes the whole tab to the school's
   // page with the broadcast reminders; the form's own events are not visible from here (another site).
   var GC_HOST = "https://aleksandrovanumerology.com";
   var GC_WIDGET_ID = "1700069";
   var GATE_T = "Полный разбор вашего 2027 года";
-  var GATE_P = "В нём подробно, что значит ваш год, и шаг на январь в трёх сферах: работа и деньги, отношения и семья, вы сами. Чтобы открыть разбор, заполните форму. Вместе с ним вы записываетесь на эфир «" + EFIR.title + "» " + EFIR.when + ": там покажем, как посчитать все 12 месяцев и в какие из них начинать важное.";
+  var GATE_P = "В нём подробно, что значит ваш год, и шаг на январь в трёх сферах: работа и деньги, отношения и семья, вы сами. Чтобы открыть разбор, заполните форму. Вместе с ним вы записываетесь на эфир «" + EFIR.title + "»: там покажем, как посчитать все 12 месяцев и в какие из них начинать важное.";
   var KEY_DATE = "god_date", KEY_OPEN = "god_open", KEY_LEFT = "god_left";
   var SENT_WITHIN = 15000;  // the redirect comes this soon after the last touch of the form, ms
   var FILL_MIN = 3000;  // even with autofill three boxes and the button take longer, ms
@@ -30,7 +30,7 @@
   var MULTI = "У вас совпало несколько чисел, ниже главное";
   var HOW = "Год считаем так же, как дату рождения. Первое число: сумма цифр 2027, это 11. Второе: 1+1 = 2. Третье: 11 минус удвоенная первая цифра года (2×2), получается 7. Четвёртое повторяет 7. Из вашей даты получаются свои четыре числа. Важны второе и четвёртое: второе показывает, к чему человек идёт, четвёртое показывает, на что он опирается. Мы смотрим, стоит ли у вас та же цифра, что у года, на том же месте или на другом.";
   var MORE_T = "Калькулятор показал, каким будет для вас 2027 год. А как прожить его так, чтобы сбылось задуманное в новогоднюю ночь, в любви, в работе и в деньгах, зависит от того, как вы используете свои сильные стороны.";
-  var MORE_P = "23 декабря в 19:00 на прямом эфире «Прогноз на 2027 год» разберём, какие возможности открывает наступающий год для отношений, дела и дохода и что из этого подходит именно вам по дате рождения. Проверьте почту: туда приходит письмо о регистрации на эфир.";
+  var MORE_P = "На прямом эфире «Прогноз на 2027 год» разберём, какие возможности открывает наступающий год для отношений, дела и дохода и что из этого подходит именно вам по дате рождения. Проверьте почту: туда приходит письмо о регистрации на эфир.";
 
   var CROSS_COMMON = "Простыми словами: 2027 год открывает вам дверь для перемен. Ничего не решено заранее. Если захотите сменить работу, начать своё дело или по-новому выстроить отношения, у вас будет для этого возможность. Получится, если действовать по плану и учитывать близких. Если думать только о своей выгоде, год может пройти впустую.";
   var CROSS_STEPS = [
@@ -99,8 +99,8 @@
   var spare = document.getElementById("god-spare");
   var frame = null;
   var opened = false;
-  // The broadcast has begun: no form, no invitation.
-  function over() { return Date.now() >= new Date(EFIR.start).getTime(); }
+  // The broadcasts are over: no form, no invitation.
+  function over() { return Date.now() >= new Date(EFIR.until).getTime(); }
 
   // Storage can be closed in an in-app browser: the page still works, only the date is typed again.
   function save(key, value) { try { window.localStorage.setItem(key, value); } catch (e) { /* closed */ } }
